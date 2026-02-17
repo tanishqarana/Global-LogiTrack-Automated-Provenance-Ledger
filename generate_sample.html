@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Sample LandRecords.xlsx</title>
+</head>
+
+<body>
+    <h2>Click the button to download a sample LandRecords.xlsx</h2>
+    <button id="btn" style="padding:12px 24px;font-size:16px;cursor:pointer;">⬇️ Download LandRecords.xlsx</button>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script>
+        document.getElementById('btn').onclick = function () {
+            var data = [
+                ['LandID', 'Location', 'OwnerAddress', 'DeedCID'],
+                [8801, 'Block A, Sector 12, New Delhi', '0xAbC1234567890abcdef1234567890AbCdEf123456', 'QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco'],
+                [8802, 'Plot 7, Green Valley, Mumbai', '0xDeF9876543210fedcba9876543210dEfAbCd567890', 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi'],
+                [8803, 'Survey No 45, Whitefield, Bangalore', '0x1111222233334444555566667777888899990000', 'QmT5NvUtoM5nWFfrQdVrFtvGfKFmG7AHE8P34isapyhCxX'],
+                [8804, 'Khasra 112, Gomti Nagar, Lucknow', '0xAAAABBBBCCCCDDDDEEEEFFFF0000111122223333', 'QmW2WQi7j6c7UgJTarActp7tDNikE4B2qXtFCfLPdsgaTQ']
+            ];
+            var ws = XLSX.utils.aoa_to_sheet(data);
+            ws['!cols'] = [{ wch: 8 }, { wch: 38 }, { wch: 44 }, { wch: 52 }];
+            var wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'LandRecords');
+            XLSX.writeFile(wb, 'LandRecords.xlsx');
+            document.body.innerHTML += '<p style="color:green;font-size:18px;">✅ Downloaded! Move it to the LedgeLand Registry folder if needed.</p>';
+        };
+    </script>
+</body>
+
+</html>

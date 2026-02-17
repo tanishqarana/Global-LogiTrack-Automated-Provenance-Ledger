@@ -1,0 +1,33 @@
+# ─── Environment & Secrets ───
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+mnemonic.txt
+secrets.json
+
+# ─── Dependencies ───
+node_modules/
+
+# ─── Build Artifacts ───
+build/
+dist/
+artifacts/
+cache/
+typechain-types/
+
+# ─── OS Files ───
+.DS_Store
+Thumbs.db
+
+# ─── IDE / Editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Logs ───
+*.log
+npm-debug.log*
